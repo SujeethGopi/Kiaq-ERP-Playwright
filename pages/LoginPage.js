@@ -11,11 +11,11 @@ class LoginPage {
 async openLoginPage(){
     await this.page.goto('https://d2lnogjljtwji7.cloudfront.net/login');
 }
-async enterEmail(){
-    await this.email.fill('partlytech@gmail.com');
+async enterEmail(email){
+    await this.email.fill(email);
 }
-async enterPassword(){
-    await this.password.fill('Partly@123');
+async enterPassword(password){
+    await this.password.fill(password);
 } 
 async verifyLogin(){
     await expect(this.page).toHaveURL(/dashboard/i, {timeout:30000});
