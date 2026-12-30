@@ -229,4 +229,3 @@ test('Verify invalid Password format', async ({page}) => {
   await expect(password).toHaveAttribute('type', 'password');
   console.log('Eye icon show and hide working successfully');
   });
-  
