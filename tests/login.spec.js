@@ -214,3 +214,19 @@ test('Verify invalid Password format', async ({page}) => {
   await expect(page.getByText('password Incorrect or Invalid')).toBeVisible();
   console.log('Invalid password format');
   });
+  test('Verify eyeICon show and hide', async ({page}) => {
+  const login = new LoginPage(page);
+  await login.openLoginPage();
+  await login.enterEmail('partlytech@gmail.com');
+  await login.enterPassword('partly@123');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await expect(page).toHaveURL(/\/login/);
+  const password = page.locator('input[name="password"]');
+  const eyeIcon = page.locator('input [name="password"]').locator('xpath=following-sibling::span');
+  await eyeIcon.click();
+  await expect(password).toHaveAttribute('type', 'text');
+  await eyeIcon.click();
+  await expect(password).toHaveAttribute('type', 'password');
+  console.log('Eye icon show and hide working successfully');
+  });
+  
